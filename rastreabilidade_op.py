@@ -1048,3 +1048,8 @@ def detalhe_modelo(codmod: str, empresa: int = Query(default=None), user=Depends
     if modelo is None:
         raise HTTPException(status_code=404, detail="Modelo não encontrado na E700MOD.")
     return {"ok": True, "modelo": modelo}
+
+
+from qualidade_ops import router as qualidade_ops_router
+
+router.include_router(qualidade_ops_router)
